@@ -150,7 +150,7 @@ var idx=pick();
 last=idx;
 if(opened.indexOf(idx)===-1){opened.push(idx);}
 textEl.textContent=compliments[idx];
-metaEl.textContent="Причина №"+(idx+1)+" из "+total;
+metaEl.textContent="Причина №"+opened.length+" из "+total;
 render();
 card.classList.remove("pop");
 void card.offsetWidth;
