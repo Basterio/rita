@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Страница о том, какая Рита классная.">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#fff4e9">
+<title>Рита — человек, рядом с которым светлее</title>
+<style>
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;color:#2c1d17;background:linear-gradient(160deg,#fff5ec 0%,#ffe6d6 45%,#ffeef2 100%);min-height:100vh;line-height:1.55}
+.wrap{width:min(960px,100% - 32px);margin:0 auto;padding:32px 0 48px}
+.hero{padding:48px 0 32px;text-align:center}
+.kicker{display:inline-block;margin:0 0 14px;padding:6px 14px;border-radius:999px;background:#fffdfb;color:#a1512e;font-size:14px;letter-spacing:.02em;box-shadow:0 4px 14px rgba(161,81,46,.12)}
+h1{margin:0;font-size:clamp(52px,14vw,104px);line-height:1;letter-spacing:-.02em;background:linear-gradient(120deg,#e4623c,#d9486e 55%,#8b5cf6);-webkit-background-clip:text;background-clip:text;color:transparent}
+.lead{max-width:34ch;margin:18px auto 0;font-size:clamp(18px,4.5vw,24px);color:#4a352c}
+section{margin-top:44px}
+h2{margin:0 0 16px;font-size:clamp(24px,5vw,32px);letter-spacing:-.01em}
+.grid{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(220px,1fr))}
+.card{background:#fffdfb;border-radius:22px;padding:22px;box-shadow:0 10px 30px rgba(120,64,40,.08)}
+.card h3{margin:0 0 8px;font-size:19px}
+.card p{margin:0;color:#635047}
+.reasons{background:#fffdfb;border-radius:26px;padding:24px;box-shadow:0 10px 30px rgba(120,64,40,.08)}
+.reasons-top{display:flex;flex-wrap:wrap;align-items:baseline;gap:8px 14px;margin-bottom:14px}
+.counter{font-weight:700;font-size:18px}
+.counter b{color:#d9486e;font-size:24px}
+.note{margin:0 0 16px;color:#635047}
+.btn{appearance:none;border:0;cursor:pointer;font:inherit;font-weight:700;font-size:18px;color:#fff;padding:14px 34px;border-radius:999px;background:linear-gradient(120deg,#e4623c,#d9486e);box-shadow:0 8px 22px rgba(217,72,110,.32);transition:transform .15s ease,box-shadow .15s ease}
+.btn:hover{transform:translateY(-2px);box-shadow:0 12px 26px rgba(217,72,110,.38)}
+.btn:active{transform:translateY(0) scale(.98)}
+.btn:focus-visible{outline:3px solid #2c1d17;outline-offset:3px}
+.compliment{margin-top:20px;padding:18px 20px;border-radius:18px;background:#fff0e4;min-height:96px}
+.compliment-meta{margin:0 0 6px;font-size:13px;text-transform:uppercase;letter-spacing:.06em;color:#a1512e}
+.compliment-text{margin:0;font-size:19px}
+.compliment.pop{animation:pop .35s ease}
+@keyframes pop{0%{transform:scale(.97);opacity:.4}100%{transform:scale(1);opacity:1}}
+.static-list{margin:16px 0 0;padding-left:1.3rem;display:grid;gap:.55rem}
+footer{margin-top:44px;text-align:center;color:#7a655a;font-size:14px}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<main>
+<header class="hero">
+<p class="kicker">страница, сделанная с теплом</p>
+<h1>Рита</h1>
+<p class="lead">Человек, рядом с которым светлее.</p>
+</header>
+
+<section aria-labelledby="qualities">
+<h2 id="qualities">Что в ней особенного</h2>
+<div class="grid">
+<article class="card">
+<h3>Доброта и забота</h3>
+<p>Умеет слушать так, что рядом становится спокойнее. Замечает в людях хорошее раньше, чем они сами.</p>
+</article>
+<article class="card">
+<h3>Красота и стиль</h3>
+<p>Отличный вкус: простые вещи рядом с ней выглядят продуманно. И улыбка, которая работает как переключатель «стало теплее».</p>
+</article>
+<article class="card">
+<h3>Ум</h3>
+<p>Умная без желания это доказать — и от этого убедительнее вдвойне. С ней можно просто молчать, и это будет хороший разговор.</p>
+</article>
+<article class="card">
+<h3>Характер и юмор</h3>
+<p>Чувство юмора спасает даже те вечера, которые пошли не по плану. И нежная, и сильная одновременно — просто не считает это чем-то особенным.</p>
+</article>
+</div>
+</section>
+
+<section aria-labelledby="why">
+<h2 id="why">Причины, почему ты классная</h2>
+<div class="reasons">
+<div class="reasons-top">
+<span class="counter">Открыто <b id="counter-value">0</b> из <span id="counter-total">12</span></span>
+</div>
+<p class="note" id="note">Каждое нажатие добавляет новую причину.</p>
+<button class="btn" id="compliment-button" type="button">Нажми</button>
+<div class="compliment" id="compliment-card" role="status" aria-live="polite" aria-atomic="true">
+<p class="compliment-meta" id="compliment-meta">Причина появится здесь</p>
+<p class="compliment-text" id="compliment-text">Нажми на кнопку — и узнаешь, за что тебя ценят.</p>
+</div>
+<noscript>
+<style>.btn,.note{display:none}</style>
+<p class="compliment-meta">Все двенадцать причин — открытым текстом</p>
+<ol class="static-list">
+<li>У тебя получается делать обычный день заметно лучше — это редкий талант.</li>
+<li>Ты умеешь слушать так, что рядом с тобой становится спокойнее.</li>
+<li>Даже скучные дела с тобой превращаются в что-то чуть более весёлое.</li>
+<li>У тебя отличный вкус: простые вещи рядом с тобой выглядят продуманно.</li>
+<li>Ты замечаешь в людях хорошее раньше, чем они сами.</li>
+<li>Твоя улыбка работает как переключатель «стало теплее».</li>
+<li>Ты умная без желания это доказать — и от этого убедительнее вдвойне.</li>
+<li>Твоё чувство юмора спасает даже те вечера, которые пошли не по плану.</li>
+<li>Ты умеешь быть нежной и сильной одновременно — и не считаешь это чем-то особенным. А зря.</li>
+<li>С тобой можно просто молчать, и это будет хороший разговор.</li>
+<li>Ты относишься к людям бережно. Таких обычно запоминают надолго.</li>
+<li>Ты классная. Это не мнение, а давно проверенный факт.</li>
+</ol>
+</noscript>
+</div>
+</section>
+</main>
+<footer>
+<p>Для Риты — с теплом и парой удачных шуток.</p>
+</footer>
+</div>
+<script>
+(function(){
+"use strict";
+var compliments=[
+"У тебя получается делать обычный день заметно лучше — это редкий талант.",
+"Ты умеешь слушать так, что рядом с тобой становится спокойнее.",
+"Даже скучные дела с тобой превращаются в что-то чуть более весёлое.",
+"У тебя отличный вкус: простые вещи рядом с тобой выглядят продуманно.",
+"Ты замечаешь в людях хорошее раньше, чем они сами.",
+"Твоя улыбка работает как переключатель «стало теплее».",
+"Ты умная без желания это доказать — и от этого убедительнее вдвойне.",
+"Твоё чувство юмора спасает даже те вечера, которые пошли не по плану.",
+"Ты умеешь быть нежной и сильной одновременно — и не считаешь это чем-то особенным. А зря.",
+"С тобой можно просто молчать, и это будет хороший разговор.",
+"Ты относишься к людям бережно. Таких обычно запоминают надолго.",
+"Ты классная. Это не мнение, а давно проверенный факт."
+];
+var total=compliments.length,opened=[],last=-1;
+var button=document.getElementById("compliment-button"),card=document.getElementById("compliment-card"),textEl=document.getElementById("compliment-text"),metaEl=document.getElementById("compliment-meta"),valueEl=document.getElementById("counter-value"),totalEl=document.getElementById("counter-total"),noteEl=document.getElementById("note");
+totalEl.textContent=String(total);
+function render(){
+valueEl.textContent=String(opened.length);
+if(opened.length===total){noteEl.textContent="Все причины открыты. Но ты всё равно классная — проверено.";}
+else if(opened.length===0){noteEl.textContent="Каждое нажатие добавляет новую причину.";}
+else{noteEl.textContent="Отлично! Осталось ещё "+(total-opened.length)+" — можно продолжать.";}
+}
+function pick(){
+var rest=[];
+for(var i=0;i<total;i++){if(opened.indexOf(i)===-1)rest.push(i);}
+if(rest.length===0){
+var pool=[];
+for(var j=0;j<total;j++){if(j!==last)pool.push(j);}
+return pool[Math.floor(Math.random()*pool.length)];
+}
+return rest[Math.floor(Math.random()*rest.length)];
+}
+button.addEventListener("click",function(){
+var idx=pick();
+last=idx;
+if(opened.indexOf(idx)===-1){opened.push(idx);}
+textEl.textContent=compliments[idx];
+metaEl.textContent="Причина №"+(idx+1)+" из "+total;
+render();
+card.classList.remove("pop");
+void card.offsetWidth;
+card.classList.add("pop");
+});
+render();
+})();
+</script>
+</body>
+</html>
